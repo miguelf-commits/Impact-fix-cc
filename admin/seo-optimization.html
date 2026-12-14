@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SEO Optimization | Impact Fix CMS</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #5d6673;
+      --line: #dde2e8;
+      --soft: #f6f8fb;
+      --paper: #fff;
+      --brand: #d71920;
+      --brand-dark: #9f1218;
+      --green: #138a52;
+      --gold: #b7791f;
+      --bad: #b91c1c;
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--soft); line-height: 1.5; }
+    header { background: #101010; color: #fff; padding: 28px; }
+    main { width: min(1180px, calc(100% - 32px)); margin: 24px auto 60px; }
+    h1, h2, h3 { margin: 0 0 10px; line-height: 1.1; }
+    p { margin: 0 0 14px; color: var(--muted); }
+    .top { display: flex; justify-content: space-between; gap: 18px; align-items: end; width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    .top p { color: rgba(255,255,255,.72); margin: 0; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 0 0 12px; margin-bottom: 16px; }
+    .tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .tab[aria-selected="true"] { color: #fff; background: var(--brand); border-color: var(--brand); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { grid-column: span 12; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: 0 12px 30px rgba(17,24,39,.06); }
+    .half { grid-column: span 6; }
+    .third { grid-column: span 4; }
+    .metric { display: grid; gap: 6px; }
+    .metric strong { font-size: 30px; }
+    .status { display: inline-flex; align-items: center; width: fit-content; border-radius: 999px; padding: 4px 9px; font-size: 12px; font-weight: 900; text-transform: uppercase; }
+    .good { color: #fff; background: var(--green); }
+    .warn { color: #111; background: #fbbf24; }
+    .bad { color: #fff; background: var(--bad); }
+    label { display: grid; gap: 6px; margin-bottom: 12px; color: #263241; font-size: 13px; font-weight: 900; }
+    input, textarea, select { width: 100%; border: 1px solid #cfd6df; border-radius: 7px; padding: 10px 11px; color: var(--ink); background: #fff; font: inherit; }
+    textarea { min-height: 86px; resize: vertical; }
+    input[readonly] { background: #f3f4f6; color: #596271; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    button, .button { border: 1px solid transparent; border-radius: 7px; padding: 11px 14px; font-weight: 900; cursor: pointer; text-decoration: none; }
+    .primary { background: var(--brand); color: #fff; }
+    .secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+    .danger-note { border-left: 4px solid var(--brand); background: #fff6f6; padding: 12px; border-radius: 6px; color: #4b1114; }
+    .serp { border: 1px solid #d9dce2; border-radius: 8px; padding: 16px; background: #fff; }
+    .serp-title { color: #1a0dab; font-size: 20px; margin-bottom: 4px; }
+    .serp-url { color: #006621; font-size: 14px; margin-bottom: 6px; }
+    .serp-desc { color: #4d5156; }
+    .list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .list li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #edf0f4; padding: 8px 0; }
+    pre { white-space: pre-wrap; background: #101010; color: #f8fafc; border-radius: 8px; padding: 14px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 10px; vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; color: var(--muted); }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    @media (max-width: 820px) {
+      .top { display: block; }
+      .half, .third { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div>
+        <h1>SEO Optimization</h1>
+        <p>Static CMS dashboard for Impact Fix Collision Center. Edit, preview, audit, and export SEO settings.</p>
+      </div>
+      <div class="actions">
+        <button class="secondary" id="runAudit">Run Audit</button>
+        <button class="primary" id="downloadConfig">Download SEO JSON</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <nav class="tabs" aria-label="SEO dashboard sections"></nav>
+
+    <section class="panel active" id="overview"></section>
+    <section class="panel" id="pages"></section>
+    <section class="panel" id="local"></section>
+    <section class="panel" id="social"></section>
+    <section class="panel" id="schema"></section>
+    <section class="panel" id="sitemap"></section>
+    <section class="panel" id="redirects"></section>
+    <section class="panel" id="images"></section>
+    <section class="panel" id="audit"></section>
+    <section class="panel" id="analytics"></section>
+  </main>
+
+  <script>
+    const tabData = [
+      ["overview", "Overview"],
+      ["pages", "Pages"],
+      ["local", "Local SEO"],
+      ["social", "Social Sharing"],
+      ["schema", "Structured Data"],
+      ["sitemap", "Sitemap & Robots"],
+      ["redirects", "Redirects"],
+      ["images", "Image Audit"],
+      ["audit", "SEO Audit"],
+      ["analytics", "Analytics & Search Console"]
+    ];
+    const state = { config: null, audit: null };
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function status(value, label) {
+      return `<span class="status ${value}">${label}</span>`;
+    }
+    function pageUrl(page) {
+      return page.canonicalUrl || state.config.global.canonicalDomain + page.urlSlug;
+    }
+    function warningsFor(page) {
+      const warnings = [];
+      const title = page.title || "";
+      const desc = page.metaDescription || "";
+      const focus = (page.focusKeyword || "").toLowerCase();
+      if (!title) warnings.push("Title is missing.");
+      if (title && title.length < 30) warnings.push("Title is short.");
+      if (title.length > 60) warnings.push("Title is longer than 60 characters.");
+      if (!desc) warnings.push("Meta description is missing.");
+      if (desc && desc.length < 90) warnings.push("Meta description is short.");
+      if (desc.length > 170) warnings.push("Meta description is longer than 170 characters.");
+      if (focus && !title.toLowerCase().includes(focus)) warnings.push("Focus keyword is missing from the title.");
+      if (focus && !desc.toLowerCase().includes(focus)) warnings.push("Focus keyword is missing from the description.");
+      if (!page.canonicalUrl) warnings.push("Canonical URL is missing.");
+      if (!page.openGraphImage) warnings.push("Social image is missing.");
+      return warnings;
+    }
+    function duplicateWarnings(page) {
+      const pages = state.config.pages;
+      const warnings = [];
+      if (page.title && pages.some(p => p.id !== page.id && p.title === page.title)) warnings.push("Another page uses the same title.");
+      if (page.metaDescription && pages.some(p => p.id !== page.id && p.metaDescription === page.metaDescription)) warnings.push("Another page uses the same description.");
+      return warnings;
+    }
+    function scoreFor(page) {
+      const misses = warningsFor(page).length + duplicateWarnings(page).length;
+      if (misses === 0) return status("good", "Good");
+      if (misses <= 3) return status("warn", "Needs improvement");
+      return status("bad", "Missing");
+    }
+    function updateField(pageId, key, value) {
+      const page = state.config.pages.find(p => p.id === pageId);
+      page[key] = value;
+      localStorage.setItem("impactFixSeoConfig", JSON.stringify(state.config, null, 2));
+      render();
+    }
+    function renderTabs() {
+      const nav = document.querySelector(".tabs");
+      nav.innerHTML = tabData.map(([id, label], index) => `<button class="tab" role="tab" aria-selected="${index === 0}" data-tab="${id}">${label}</button>`).join("");
+      nav.addEventListener("click", event => {
+        const button = event.target.closest(".tab");
+        if (!button) return;
+        document.querySelectorAll(".tab").forEach(tab => tab.setAttribute("aria-selected", String(tab === button)));
+        document.querySelectorAll(".panel").forEach(panel => panel.classList.toggle("active", panel.id === button.dataset.tab));
+      });
+    }
+    function renderOverview() {
+      const pages = state.config.pages;
+      const indexable = pages.filter(p => p.index);
+      const missingTitle = pages.filter(p => !p.title).length;
+      const missingDesc = pages.filter(p => !p.metaDescription).length;
+      const missingCanonical = pages.filter(p => !p.canonicalUrl).length;
+      const imageMissing = state.audit ? state.audit.images.filter(i => !i.alt && !i.decorative).length : "Run audit";
+      const brokenLinks = state.audit ? state.audit.brokenLinks.length : "Run audit";
+      document.getElementById("overview").innerHTML = `
+        <div class="grid">
+          ${metric("Indexed public pages", indexable.length, "Homepage and Spanish homepage only.")}
+          ${metric("Pages missing titles", missingTitle, "Should be zero.")}
+          ${metric("Pages missing descriptions", missingDesc, "Should be zero.")}
+          ${metric("Missing canonicals", missingCanonical, "Should be zero.")}
+          ${metric("Images missing alt", imageMissing, "Decorative empty alt is allowed.")}
+          ${metric("Broken links", brokenLinks, "Run audit for current local result.")}
+          ${metric("Sitemap status", "Ready", "Only indexable public URLs included.")}
+          ${metric("Robots.txt status", "Safe", "Allows site, blocks public admin folder only.")}
+          ${metric("Analytics status", state.config.global.googleAnalyticsId, "Do not duplicate the installed tag.")}
+          ${metric("Search Console", "HTML file", state.config.global.googleSearchConsoleVerificationUrl)}
+          <div class="card">
+            <h2>SEO score note</h2>
+            <p>${escapeHtml(state.config.note)}</p>
+          </div>
+        </div>`;
+    }
+    function metric(title, value, help) {
+      return `<article class="card third metric"><span class="muted small">${escapeHtml(title)}</span><strong>${escapeHtml(value)}</strong><p class="small">${escapeHtml(help)}</p></article>`;
+    }
+    function renderPages() {
+      document.getElementById("pages").innerHTML = `<div class="grid">${state.config.pages.map(page => `
+        <article class="card half">
+          <h2>${escapeHtml(page.label)} ${scoreFor(page)}</h2>
+          <label>Page title <input value="${escapeHtml(page.title)}" data-page="${page.id}" data-key="title"></label>
+          <label>Meta description <textarea data-page="${page.id}" data-key="metaDescription">${escapeHtml(page.metaDescription)}</textarea></label>
+          <label>URL slug <input ${page.urlLocked ? "readonly" : ""} value="${escapeHtml(page.urlSlug)}" data-page="${page.id}" data-key="urlSlug"></label>
+          <label>Canonical URL <input value="${escapeHtml(page.canonicalUrl)}" data-page="${page.id}" data-key="canonicalUrl"></label>
+          <div class="grid">
+            <label class="half">Indexing <select data-page="${page.id}" data-key="index"><option value="true" ${page.index ? "selected" : ""}>index</option><option value="false" ${!page.index ? "selected" : ""}>noindex</option></select></label>
+            <label class="half">Following <select data-page="${page.id}" data-key="follow"><option value="true" ${page.follow ? "selected" : ""}>follow</option><option value="false" ${!page.follow ? "selected" : ""}>nofollow</option></select></label>
+          </div>
+          <label>Open Graph title <input value="${escapeHtml(page.openGraphTitle)}" data-page="${page.id}" data-key="openGraphTitle"></label>
+          <label>Open Graph description <textarea data-page="${page.id}" data-key="openGraphDescription">${escapeHtml(page.openGraphDescription)}</textarea></label>
+          <label>Open Graph image <input value="${escapeHtml(page.openGraphImage)}" data-page="${page.id}" data-key="openGraphImage"></label>
+          <label>Twitter/X title <input value="${escapeHtml(page.twitterTitle)}" data-page="${page.id}" data-key="twitterTitle"></label>
+          <label>Twitter/X description <textarea data-page="${page.id}" data-key="twitterDescription">${escapeHtml(page.twitterDescription)}</textarea></label>
+          <label>Twitter/X image <input value="${escapeHtml(page.twitterImage)}" data-page="${page.id}" data-key="twitterImage"></label>
+          <label>Language <input value="${escapeHtml(page.language)}" data-page="${page.id}" data-key="language"></label>
+          <label>Alternate-language URL <input value="${escapeHtml(page.alternateLanguageUrl)}" data-page="${page.id}" data-key="alternateLanguageUrl"></label>
+          <label>Focus keyword <input value="${escapeHtml(page.focusKeyword)}" data-page="${page.id}" data-key="focusKeyword"></label>
+          <label>Secondary keywords <textarea data-page="${page.id}" data-key="secondaryKeywords">${escapeHtml((page.secondaryKeywords || []).join("\\n"))}</textarea></label>
+          <label>Schema type <input value="${escapeHtml(page.schemaType)}" data-page="${page.id}" data-key="schemaType"></label>
+          <h3>Google preview</h3>
+          <div class="serp"><div class="serp-title">${escapeHtml(page.title)}</div><div class="serp-url">${escapeHtml(pageUrl(page))}</div><div class="serp-desc">${escapeHtml(page.metaDescription)}</div></div>
+          <h3>Recommendations</h3>
+          <ul>${warningsFor(page).concat(duplicateWarnings(page)).map(w => `<li>${escapeHtml(w)}</li>`).join("") || "<li>Looks good.</li>"}</ul>
+        </article>`).join("")}</div>`;
+    }
+    function renderLocal() {
+      const g = state.config.global;
+      document.getElementById("local").innerHTML = `<div class="grid">
+        <section class="card half"><h2>Business Profile</h2>
+          ${field("Business name", g.businessName)}
+          ${field("Phone", g.businessPhone)}
+          ${field("Email", g.businessEmail)}
+          ${field("Address", g.businessAddress)}
+          ${field("Primary city", g.primaryCity)}
+          ${field("Canonical domain", g.canonicalDomain)}
+        </section>
+        <section class="card half"><h2>Service Area & Hours</h2>
+          <p><strong>Service area:</strong> ${g.primaryServiceArea.map(escapeHtml).join(", ")}</p>
+          <p><strong>Monday-Friday:</strong> ${escapeHtml(g.hours["Monday-Friday"])}</p>
+          <p><strong>Saturday:</strong> ${escapeHtml(g.hours.Saturday)}</p>
+          <p><strong>Sunday:</strong> ${escapeHtml(g.hours.Sunday)}</p>
+          <p class="danger-note">Preferred NAP format: 15750 Arrow Blvd, Unit L, Fontana, CA 92335.</p>
+        </section>
+      </div>`;
+    }
+    function field(label, value) {
+      return `<label>${escapeHtml(label)} <input value="${escapeHtml(value)}"></label>`;
+    }
+    function renderSocial() {
+      document.getElementById("social").innerHTML = `<div class="card"><h2>Social Sharing Defaults</h2>
+        <p>Each public page supports Open Graph and Twitter/X card tags. Use an absolute public image URL.</p>
+        <table><thead><tr><th>Page</th><th>OG title</th><th>Image</th></tr></thead><tbody>${state.config.pages.map(p => `<tr><td>${escapeHtml(p.label)}</td><td>${escapeHtml(p.openGraphTitle)}</td><td>${escapeHtml(p.openGraphImage)}</td></tr>`).join("")}</tbody></table>
+      </div>`;
+    }
+    function renderSchema() {
+      document.getElementById("schema").innerHTML = `<div class="grid">
+        <section class="card half"><h2>Local Business schema</h2><pre>${escapeHtml(JSON.stringify(state.config.global, null, 2))}</pre></section>
+        <section class="card half"><h2>Page schema types</h2><table><thead><tr><th>Page</th><th>Schema</th></tr></thead><tbody>${state.config.pages.map(p => `<tr><td>${escapeHtml(p.label)}</td><td>${escapeHtml(p.schemaType)}</td></tr>`).join("")}</tbody></table></section>
+      </div>`;
+    }
+    function renderSitemap() {
+      const disallowAll = /Disallow:\s*\/\s*$/mi.test(state.config.technical.robotsTxt);
+      document.getElementById("sitemap").innerHTML = `<div class="grid">
+        <section class="card half"><h2>robots.txt ${disallowAll ? status("bad", "Danger") : status("good", "Safe")}</h2><pre>${escapeHtml(state.config.technical.robotsTxt)}</pre>${disallowAll ? '<p class="danger-note">Do not save Disallow: / unless the site should disappear from search.</p>' : ""}</section>
+        <section class="card half"><h2>XML sitemap</h2><p>${escapeHtml(state.config.technical.sitemapUrl)}</p><ul>${state.config.technical.sitemapIncludes.map(u => `<li>${escapeHtml(u)}</li>`).join("")}</ul><p class="muted">Excluded: thank-you pages, admin pages, drafts, duplicate pages, and verification files.</p></section>
+      </div>`;
+    }
+    function renderRedirects() {
+      document.getElementById("redirects").innerHTML = `<div class="card"><h2>Redirect Manager</h2>
+        <p>Static Netlify sites usually deploy redirects with <code>_redirects</code> or <code>netlify.toml</code>. No live redirects are configured by default.</p>
+        <table><thead><tr><th>Old URL</th><th>New URL</th><th>Type</th><th>Enabled</th></tr></thead><tbody>${(state.config.technical.redirects || []).map(r => `<tr><td>${escapeHtml(r.oldUrl)}</td><td>${escapeHtml(r.newUrl)}</td><td>${escapeHtml(r.type || "301")}</td><td>${r.enabled ? "Yes" : "No"}</td></tr>`).join("") || '<tr><td colspan="4">No redirects configured.</td></tr>'}</tbody></table>
+        <p class="danger-note">Avoid redirect loops, chains, and catch-all 404-to-homepage redirects.</p>
+      </div>`;
+    }
+    function renderImages() {
+      const rows = state.audit ? state.audit.images : [];
+      document.getElementById("images").innerHTML = `<div class="card"><h2>Image Audit</h2>
+        <p>Checks missing alt text, duplicate alt text, lazy loading, and local image path availability.</p>
+        <table><thead><tr><th>Page</th><th>Image</th><th>Alt</th><th>Loading</th><th>Status</th></tr></thead><tbody>${rows.map(row => `<tr><td>${escapeHtml(row.page)}</td><td>${escapeHtml(row.src)}</td><td>${escapeHtml(row.alt || "(empty)")}</td><td>${escapeHtml(row.loading || "")}</td><td>${row.issue ? status("warn", row.issue) : status("good", "Good")}</td></tr>`).join("") || '<tr><td colspan="5">Run audit to populate image results.</td></tr>'}</tbody></table>
+      </div>`;
+    }
+    function renderAudit() {
+      const a = state.audit;
+      document.getElementById("audit").innerHTML = `<div class="grid">
+        <section class="card half"><h2>Technical SEO</h2><ul class="list">
+          <li><span>Duplicate titles</span><strong>${a ? a.duplicateTitles.length : "Run audit"}</strong></li>
+          <li><span>Duplicate descriptions</span><strong>${a ? a.duplicateDescriptions.length : "Run audit"}</strong></li>
+          <li><span>Broken internal links</span><strong>${a ? a.brokenLinks.length : "Run audit"}</strong></li>
+          <li><span>Pages with one H1</span><strong>${a ? a.h1Ok : "Run audit"}</strong></li>
+        </ul></section>
+        <section class="card half"><h2>Safeguards</h2><ul>${state.config.technical.safeguards.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul></section>
+      </div>`;
+    }
+    function renderAnalytics() {
+      document.getElementById("analytics").innerHTML = `<div class="grid">
+        <section class="card half"><h2>Google Analytics</h2><p><strong>Measurement ID:</strong> ${escapeHtml(state.config.global.googleAnalyticsId)}</p><p>The public pages should each contain one script include and one config call. Thank-you pages can be used for lead confirmation page-view tracking.</p></section>
+        <section class="card half"><h2>Search Console</h2><p><strong>Verification:</strong> HTML file</p><p>${escapeHtml(state.config.global.googleSearchConsoleVerificationUrl)}</p><p>Do not rename or move the verification file.</p></section>
+      </div>`;
+    }
+    function render() {
+      renderOverview(); renderPages(); renderLocal(); renderSocial(); renderSchema(); renderSitemap(); renderRedirects(); renderImages(); renderAudit(); renderAnalytics();
+      document.querySelectorAll("[data-page][data-key]").forEach(input => {
+        input.addEventListener("change", event => {
+          let value = event.target.value;
+          if (event.target.dataset.key === "index" || event.target.dataset.key === "follow") value = value === "true";
+          if (event.target.dataset.key === "secondaryKeywords") value = value.split("\\n").map(v => v.trim()).filter(Boolean);
+          updateField(event.target.dataset.page, event.target.dataset.key, value);
+        });
+      });
+    }
+    async function runAudit() {
+      const audit = { images: [], brokenLinks: [], duplicateTitles: [], duplicateDescriptions: [], h1Ok: 0 };
+      const titles = new Map(), descs = new Map();
+      for (const page of state.config.pages) {
+        try {
+          const response = await fetch("../" + page.file, { cache: "no-store" });
+          const html = await response.text();
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          const title = doc.querySelector("title")?.textContent.trim() || "";
+          const desc = doc.querySelector('meta[name="description"]')?.getAttribute("content") || "";
+          if (titles.has(title)) audit.duplicateTitles.push(title); else titles.set(title, page.file);
+          if (descs.has(desc)) audit.duplicateDescriptions.push(desc); else descs.set(desc, page.file);
+          if (doc.querySelectorAll("h1").length === 1) audit.h1Ok += 1;
+          doc.querySelectorAll("img").forEach(img => {
+            const src = img.getAttribute("src") || "";
+            const alt = img.getAttribute("alt");
+            const decorative = alt === "";
+            const issue = alt === null ? "Missing alt" : "";
+            audit.images.push({ page: page.file, src, alt, decorative, loading: img.getAttribute("loading") || "", issue });
+          });
+          doc.querySelectorAll("a[href], img[src], form[action]").forEach(el => {
+            const ref = el.getAttribute("href") || el.getAttribute("src") || el.getAttribute("action") || "";
+            if (!ref || /^(https?:|tel:|mailto:|#)/.test(ref)) return;
+            const url = new URL(ref, new URL("../" + page.file, location.href));
+            fetch(url, { method: "HEAD" }).then(r => { if (!r.ok) audit.brokenLinks.push({ page: page.file, ref }); }).catch(() => audit.brokenLinks.push({ page: page.file, ref }));
+          });
+        } catch (error) {
+          audit.brokenLinks.push({ page: page.file, ref: "Unable to fetch page for audit" });
+        }
+      }
+      state.audit = audit;
+      render();
+    }
+    function downloadConfig() {
+      const blob = new Blob([JSON.stringify(state.config, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "seo-config.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    async function init() {
+      renderTabs();
+      const saved = localStorage.getItem("impactFixSeoConfig");
+      if (saved) {
+        state.config = JSON.parse(saved);
+      } else {
+        const response = await fetch("seo-config.json", { cache: "no-store" });
+        state.config = await response.json();
+      }
+      document.getElementById("runAudit").addEventListener("click", runAudit);
+      document.getElementById("downloadConfig").addEventListener("click", downloadConfig);
+      render();
+    }
+    init();
+  </script>
+</body>
+</html>
