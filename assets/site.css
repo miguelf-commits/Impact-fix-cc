@@ -135,17 +135,46 @@ main{padding-bottom:0;}
 
 /* Deductible assistance promo banner (homepage hero) */
 .ifx-hero-media{display:flex;flex-direction:column;gap:16px;min-width:0}
-.ifx-promo{position:relative;align-self:flex-end;display:flex;flex-direction:column;gap:8px;width:min(100%,400px);padding:18px 26px 14px 30px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#ff2a32 0%,#d71920 42%,#8e0a10 100%);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .2s ease,filter .2s ease;isolation:isolate}
-.ifx-promo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 58%,rgba(255,255,255,.14) 58%,rgba(255,255,255,.04) 72%,transparent 72%),repeating-linear-gradient(135deg,rgba(0,0,0,.08) 0 2px,transparent 2px 7px)}
-.ifx-promo::after{content:"";position:absolute;left:0;top:16px;bottom:0;width:6px;background:linear-gradient(180deg,#f4f6f8,#9aa3ad 45%,#e6e9ec 70%,#6f7780)}
-.ifx-promo:hover,.ifx-promo:focus-visible{transform:translateY(-2px);filter:brightness(1.06)}
-.ifx-promo:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.ifx-promo-body{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"kicker kicker" "amount amount" "title title" "cta cta";line-height:1}
-.ifx-promo-kicker{grid-area:kicker;font-size:.82rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fff;opacity:.92}
-.ifx-promo-amount{grid-area:amount;margin:2px 0 4px;font-size:clamp(3rem,6vw,4.1rem);font-weight:900;font-style:italic;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 0%,#fff 48%,#d9dde2 62%,#aeb5bd 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
-.ifx-promo-title{grid-area:title;display:inline-block;justify-self:start;padding:6px 12px;font-size:clamp(.95rem,1.6vw,1.12rem);font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.15;color:#fff;background:#090909;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);box-shadow:inset 0 -2px 0 #9aa3ad}
-.ifx-promo-cta{grid-area:cta;margin-top:10px;font-size:.86rem;font-weight:800;letter-spacing:.04em;color:#fff}
-.ifx-promo-note{display:block;padding-top:8px;border-top:1px solid rgba(255,255,255,.28);font-size:.7rem;line-height:1.35;color:rgba(255,255,255,.86)}
-@media(max-width:980px){.ifx-promo{align-self:stretch;width:100%;max-width:none}}
-@media(max-width:680px){.ifx-hero-media{gap:12px}.ifx-promo{padding:14px 18px 12px 22px}.ifx-promo-amount{font-size:2.9rem}}
-@media(prefers-reduced-motion:reduce){.ifx-promo{transition:none}.ifx-promo:hover,.ifx-promo:focus-visible{transform:none}}
+
+/* ---- Top bar (address left, hours right) ---- */
+.ifx-topbar{background:#0b0b0b;color:#f2f2f2;font-size:.9rem;font-weight:600}
+.ifx-topbar .ifx-container{min-height:42px;flex-wrap:nowrap}
+.ifx-topbar a{text-decoration:none}
+.ifx-topbar a:hover{text-decoration:underline;text-underline-offset:4px}
+.ifx-tb-item{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ifx-tb-icon{width:16px;height:16px;flex:0 0 auto}
+.ifx-tb-sep{opacity:.55;margin:0 .55em}
+.ifx-tb-lang{font-weight:800}
+@media(max-width:980px){.ifx-topbar .ifx-container{flex-wrap:wrap;justify-content:center;padding:6px 0;font-size:.82rem}}
+
+/* ---- Email icon button (replaces ES button) ---- */
+.ifx-btn-email{background:#111;color:#fff;width:52px;padding:11px 0;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.ifx-btn-email:hover,.ifx-btn-email:focus{background:#000}
+
+/* ---- 3D deductible banner ---- */
+.ifx-hero-media{display:flex;flex-direction:column;gap:22px;min-width:0}
+.ifx-promo-wrap{position:relative;container-type:inline-size;padding:0 14px 0 10px}
+@media(min-width:1320px){.ifx-promo-wrap{padding:0;margin:0 -48px 0 -40px}}
+.ifx-promo{--skew:-12deg;position:relative;display:flex;align-items:stretch;text-decoration:none;color:#fff;transform:skewX(var(--skew));filter:drop-shadow(0 18px 26px rgba(0,0,0,.55));transition:transform .2s ease,filter .2s ease}
+.ifx-promo:hover,.ifx-promo:focus-visible{transform:skewX(var(--skew)) translateY(-3px);filter:drop-shadow(0 24px 32px rgba(0,0,0,.6)) brightness(1.05)}
+.ifx-promo:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ifx-promo-red{position:relative;z-index:1;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 20px 12px;border-radius:10px;border:3px solid #e9ecef;background:radial-gradient(120% 90% at 30% 0%,#ff4b52 0%,rgba(255,75,82,0) 55%),linear-gradient(180deg,#e8212a 0%,#c3121a 48%,#8a070c 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 14px rgba(0,0,0,.35),0 0 0 2px #8a070c,0 0 0 4px #c9ced4;overflow:hidden}
+.ifx-promo-red::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));border-radius:0 0 50% 50%/0 0 30% 30%;pointer-events:none}
+.ifx-promo-red::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.18) 48%,transparent 56%);pointer-events:none}
+.ifx-promo-red>*,.ifx-promo-white>*{transform:skewX(calc(var(--skew) * -0.4))}
+.ifx-promo-kicker,.ifx-promo-amount,.ifx-promo-title{font-family:"Arial Black","Segoe UI Black","Inter Display","Inter",Impact,system-ui,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;line-height:.9}
+.ifx-promo-kicker{position:relative;display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:clamp(1rem,4.6cqi,2rem);letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.ifx-promo-kicker i{display:block;width:clamp(18px,7cqi,70px);height:3px;background:linear-gradient(90deg,rgba(255,255,255,.2),#fff);border-radius:3px}
+.ifx-promo-kicker i:last-child{background:linear-gradient(90deg,#fff,rgba(255,255,255,.2))}
+.ifx-promo-amount{position:relative;margin-top:4px;white-space:nowrap;font-size:clamp(2.2rem,12.5cqi,5.4rem);letter-spacing:-.02em;background:linear-gradient(180deg,#ffffff 0%,#ffffff 40%,#d5d9de 55%,#9aa1a9 72%,#f4f6f8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff;filter:drop-shadow(0 1px 0 #6b0509) drop-shadow(0 4px 0 #5a0408) drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.ifx-promo-white{position:relative;z-index:2;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;margin:clamp(14px,2vw,22px) 0 clamp(8px,1vw,12px) -14px;padding:12px clamp(14px,2vw,26px) 16px;border-radius:10px;background:linear-gradient(180deg,#ffffff 0%,#f4f5f7 45%,#d9dde2 78%,#b9bfc6 100%);border:3px solid #fff;box-shadow:inset 0 2px 0 #fff,inset 0 -4px 10px rgba(0,0,0,.14),0 0 0 3px #d71920,0 0 0 5px #8a070c,0 12px 22px rgba(0,0,0,.45)}
+.ifx-promo-white::before{content:"";position:absolute;left:8px;right:8px;top:4px;height:40%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));border-radius:8px 8px 40% 40%;pointer-events:none}
+.ifx-promo-title{position:relative;font-size:clamp(.95rem,5.2cqi,2.3rem);color:#121212;letter-spacing:-.01em;text-shadow:0 1px 0 #fff,0 2px 0 rgba(0,0,0,.12)}
+.ifx-promo-swoosh{position:relative;display:block;height:8px;margin-top:10px;width:88%;background:linear-gradient(90deg,rgba(215,25,32,0),#d71920 18%,#d71920 82%,rgba(215,25,32,0));border-radius:50%;transform:skewX(-20deg) rotate(-1.5deg)}
+.ifx-promo-foot{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:flex-end;font-size:.78rem;color:rgba(255,255,255,.78);text-align:right}
+.ifx-promo-foot a{color:#fff;font-weight:900;font-size:.88rem}
+.ifx-promo-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.ifx-promo-note{color:rgba(255,255,255,.72)}
+@media(max-width:980px){.ifx-promo-wrap{margin:0;padding:0 8px}.ifx-promo-foot{justify-content:flex-start;text-align:left}}
+@media(max-width:520px){.ifx-promo{--skew:-8deg}.ifx-promo-amount{font-size:11cqi}.ifx-promo-red{padding:10px 10px 8px}.ifx-promo-white{margin-left:-10px;padding:10px 10px 12px}}
+@media(prefers-reduced-motion:reduce){.ifx-promo{transition:none}.ifx-promo:hover,.ifx-promo:focus-visible{transform:skewX(var(--skew))}}

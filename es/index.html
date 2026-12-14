@@ -41,8 +41,8 @@
   <a class="ifx-skip" href="#main">Saltar al contenido</a>
   <div class="ifx-topbar">
     <div class="ifx-container">
-      <span>Más de 25 años de experiencia · Mismo lugar desde 2009</span>
-      <a href="https://www.google.com/maps/search/?api=1&query=15750%20Arrow%20Blvd%2C%20Unit%20L%20Fontana%20CA%2092335" target="_blank" rel="noopener" data-track="topbar_directions">15750 Arrow Blvd, Unit L, Fontana, CA 92335</a>
+      <a class="ifx-tb-item" href="https://www.google.com/maps/search/?api=1&query=15750%20Arrow%20Blvd%2C%20Unit%20L%20Fontana%20CA%2092335" target="_blank" rel="noopener" data-track="topbar_directions"><svg class="ifx-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>15750 Arrow Blvd, Unit L, Fontana, CA 92335</span></a>
+      <span class="ifx-tb-item ifx-tb-hours"><svg class="ifx-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lun – Vie: 8:00 AM – 5:00 PM <span class="ifx-tb-sep">|</span> Sáb: 8:00 AM – 3:00 PM</span><span class="ifx-tb-sep">|</span><a class="ifx-tb-lang" href="/" hreflang="en" lang="en" data-track="language_switch">English</a></span>
     </div>
   </div>
   <div class="ifx-container ifx-header-inner">
@@ -63,7 +63,7 @@
     </nav>
     <div class="ifx-nav-actions">
       <a class="ifx-btn ifx-btn-light" href="tel:9095669600" data-track="header_call" aria-label="Llamar a Impact Fix">Llamar</a>
-      <a class="ifx-btn ifx-btn-lang" href="/" data-track="language_switch">EN</a>
+      <a class="ifx-btn ifx-btn-email" href="mailto:impactautofix@gmail.com" data-track="header_email" aria-label="Envíenos un correo a Impact Fix" title="Envíenos un correo a Impact Fix"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.2 19.6 7H4.4zM20 8.6l-7.43 5.07a1 1 0 0 1-1.14 0L4 8.6V17h16V8.6z"/></svg></a>
       <a class="ifx-btn ifx-btn-primary" href="#estimate" data-track="header_estimate">Estimado Gratis</a>
     </div>
     <button class="ifx-menu-button" type="button" aria-controls="ifx-mobile-nav" aria-expanded="false">
@@ -108,15 +108,19 @@
         </ul>
       </div>
       <div class="ifx-hero-media">
-      <a class="ifx-promo" href="#estimate" data-track="hero_deductible_banner">
-        <span class="ifx-promo-body">
-          <span class="ifx-promo-kicker">Hasta</span>
+      <div class="ifx-promo-wrap">
+      <a class="ifx-promo" href="#estimate" data-track="hero_deductible_banner" aria-label="Hasta $1,000 de ayuda con tu deducible. Obtén tu estimado gratis">
+        <span class="ifx-promo-red">
+          <span class="ifx-promo-kicker"><i></i>Hasta<i></i></span>
           <span class="ifx-promo-amount">$1,000</span>
-          <span class="ifx-promo-title">De ayuda con tu deducible</span>
-          <span class="ifx-promo-cta">Obtén tu estimado gratis <span aria-hidden="true">&rarr;</span></span>
         </span>
-        <span class="ifx-promo-note">Disponible en reparaciones que califiquen. Aplican términos y condiciones.</span>
+        <span class="ifx-promo-white">
+          <span class="ifx-promo-title">Ayuda con tu<br>Deducible</span>
+          <span class="ifx-promo-swoosh" aria-hidden="true"></span>
+        </span>
       </a>
+      <p class="ifx-promo-foot"><a href="#estimate" data-track="hero_deductible_cta">Obtén tu estimado gratis <span aria-hidden="true">&rarr;</span></a> <span class="ifx-promo-note">Disponible en reparaciones que califiquen. Aplican términos y condiciones.</span></p>
+      </div>
       <div class="ifx-hero-visual">
         <img fetchpriority="high" src="../assets/impactfix-shop-front.webp" alt="Exterior de Impact Fix Collision Center en Fontana" width="900" height="675">
         <div class="ifx-visual-card"><strong>Fontana, CA</strong><span>Atención directa en inglés y español</span></div>
