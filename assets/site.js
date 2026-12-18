@@ -78,11 +78,15 @@
       if(status){status.hidden=false;status.textContent=spanish?'Enviando tu solicitud…':'Sending your request…';}
       form.setAttribute('aria-busy','true');
       try{
-        var response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(new FormData(form)),credentials:'same-origin'});
+        // FormSubmit's AJAX endpoint emails the lead to the shop and answers {success:"true"}.
+        var endpoint=form.getAttribute('data-webhook-url')||form.action;
+        var response=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
         if(!response.ok)throw new Error('submission_failed');
         var result=await response.json();
-        if(result.success!==true||!/^\/(?:thank-you\.html|es\/gracias\.html)(?:\?|$)/.test(result.redirect||''))throw new Error('submission_failed');
-        window.location.assign(result.redirect);
+        if(result.success!==true&&result.success!=='true')throw new Error('submission_failed');
+        var next=form.getAttribute('data-redirect-url')||'';
+        if(!/^\/(?:thank-you\.html|es\/gracias\.html)(?:\?|$)/.test(next))next=spanish?'/es/gracias.html':'/thank-you.html';
+        window.location.assign(next);
       }catch(_){
         track(formContext+'_form_error',{form_name:formContext+'_request',error_type:'submission_failed'});
         if(status){status.textContent=spanish?'No pudimos confirmar el envío. Tus datos siguen aquí. Inténtalo de nuevo o llama al (909) 566-9600.':'We could not confirm your request. Your details are still here. Try again or call (909) 566-9600.';status.focus();}
