@@ -77,13 +77,22 @@
       var status=form.querySelector('.ifx-form-status');
       if(status){status.hidden=false;status.textContent=spanish?'Enviando tu solicitud…':'Sending your request…';}
       form.setAttribute('aria-busy','true');
+      // Saved copy in Netlify Forms (request-backup.js). It covers a FormSubmit outage.
+      var copy=window.saveRequestCopy?window.saveRequestCopy(form):Promise.resolve(false);
+      var stop=new AbortController();
+      var timer=setTimeout(function(){stop.abort();},15000);
       try{
         // FormSubmit's AJAX endpoint emails the lead to the shop and answers {success:"true"}.
         var endpoint=form.getAttribute('data-webhook-url')||form.action;
-        var response=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
-        if(!response.ok)throw new Error('submission_failed');
-        var result=await response.json();
-        if(result.success!==true&&result.success!=='true')throw new Error('submission_failed');
+        try{
+          var response=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form),signal:stop.signal});
+          if(!response.ok)throw new Error('submission_failed');
+          var result=await response.json();
+          if(result.success!==true&&result.success!=='true')throw new Error('submission_failed');
+        }catch(emailError){
+          if(!(await copy))throw emailError;
+          track(formContext+'_email_error',{form_name:formContext+'_request',error_type:'saved_without_email'});
+        }finally{clearTimeout(timer);}
         var next=form.getAttribute('data-redirect-url')||'';
         if(!/^\/(?:thank-you\.html|es\/gracias\.html)(?:\?|$)/.test(next))next=spanish?'/es/gracias.html':'/thank-you.html';
         window.location.assign(next);

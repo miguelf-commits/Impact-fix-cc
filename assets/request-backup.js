@@ -1,22 +1,22 @@
-/* Saves a copy of each valid form request in Netlify Forms ("website-request"),
-   next to the FormSubmit email. It never blocks, delays or changes the email.
+/* FormSubmit emails each request. This file saves a copy in Netlify Forms ("website-request").
+   If FormSubmit cannot be reached but the copy is saved, the visitor still gets the thank-you page.
    The form's fields are declared in /request-backup.html, which Netlify reads on deploy. */
 (function () {
   'use strict';
   var FORM_NAME = 'website-request';
   var ALIASES = {
-    name: ['name', 'full_name', 'contact_name'],
+    name: ['name', 'full_name', 'contact_name', 'full-name', 'your-name'],
     company: ['company_name'],
-    phone: ['phone'],
-    email: ['email'],
-    preferred_contact: ['preferred_contact'],
+    phone: ['phone', 'your-phone'],
+    email: ['email', 'your-email'],
+    preferred_contact: ['preferred_contact', 'receive-answer-by'],
     service: ['service', 'service_needed', 'damage_type', 'fleet_need'],
-    message: ['message', 'description']
+    message: ['message', 'description', 'your-message']
   };
   var COPIED = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid'];
   var VEHICLE = ['vehicle', 'vehicle_year', 'vehicle_make', 'vehicle_model'];
-  var SKIPPED = ['language', 'form-name', 'bot-field', 'lead_summary', 'page_path', 'page_source', 'source_page', 'form_context', 'lead_type'];
-  var lastSaved = '';
+  var SKIPPED = ['language', 'form-name', 'bot-field', 'lead_summary', 'page_path', 'page_source', 'source_page', 'form_context', 'form_name', 'lead_type'];
+  var WAIT = 8000;
 
   function read(form) {
     var values = {};
@@ -33,7 +33,7 @@
     var site = location.hostname.replace(/^www\./, '');
     var out = {
       site: site,
-      form_type: form.hasAttribute('data-fleet-form') ? 'fleet' : (values.form_context === 'contact' ? 'contact' : 'estimate'),
+      form_type: form.hasAttribute('data-fleet-form') ? 'fleet' : (values.form_name || (values.form_context === 'contact' ? 'contact' : 'estimate')),
       language: (document.documentElement.lang || 'en').slice(0, 2),
       page: location.pathname
     };
@@ -51,32 +51,79 @@
     return out;
   }
 
-  // Bubble phase on document: runs after the site's own checks on the form.
-  document.addEventListener('submit', function (event) {
-    try {
-      var form = event.target;
-      if (!/^https:\/\/formsubmit\.co\//.test(form.getAttribute('action') || '')) return;
-      var sentByScript = form.hasAttribute('data-form-endpoint') || form.hasAttribute('data-webhook-url');
-      if (event.defaultPrevented && !sentByScript) return; // the site rejected it
-      if (!form.checkValidity()) return;
-      var trap = form.querySelector('[name="_honey"]');
-      if (trap && trap.value) return;
+  function timed(url, options) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, WAIT);
+    options.signal = controller.signal;
+    return { response: fetch(url, options), done: function () { clearTimeout(timer); } };
+  }
 
+  // Resolves to true only when Netlify confirms that it saved the copy. Never rejects.
+  function save(form) {
+    try {
       var data = build(form);
-      var fingerprint = JSON.stringify(data);
-      if (fingerprint === lastSaved) return; // same request sent again
-      lastSaved = fingerprint;
       data.request_id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
       data['form-name'] = FORM_NAME;
-      // keepalive lets the copy finish while the browser moves on to FormSubmit.
-      fetch('/', {
+      // keepalive lets the copy finish while the browser moves to the next page.
+      var call = timed('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(data).toString(),
         keepalive: true
-      }).then(function (response) {
-        if (!response.ok) lastSaved = '';
-      }).catch(function () { lastSaved = ''; });
-    } catch (error) { /* the email must go out even if the copy fails */ }
+      });
+      return call.response.then(function (response) {
+        return response.ok ? response.text() : '';
+      }).then(function (page) {
+        return page.indexOf('Your form submission has been received') !== -1;
+      }).catch(function () { return false; }).then(function (saved) { call.done(); return saved; });
+    } catch (error) { return Promise.resolve(false); }
+  }
+  window.saveRequestCopy = save;
+
+  // True when FormSubmit answers at all. The browser does not let us read its answer.
+  function formSubmitAnswers() {
+    try {
+      var call = timed('https://formsubmit.co/', { mode: 'no-cors', cache: 'no-store', credentials: 'omit' });
+      return call.response.then(function () { return true; }, function () { return false; })
+        .then(function (up) { call.done(); return up; });
+    } catch (error) { return Promise.resolve(true); }
+  }
+
+  function setBusy(form, busy) {
+    form.toggleAttribute('data-sending-request', busy);
+    form.querySelectorAll('[type="submit"]').forEach(function (button) { button.disabled = busy; });
+  }
+
+  // Forms that post straight to FormSubmit. Forms sent by a site's own script call saveRequestCopy.
+  // Bubble phase on document: runs after the site's own checks on the form.
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (!/^https:\/\/formsubmit\.co\//.test(form.getAttribute('action') || '')) return;
+    if (form.hasAttribute('data-form-endpoint') || form.hasAttribute('data-webhook-url')) return;
+    if (form.hasAttribute('data-sending-request')) { event.preventDefault(); return; }
+    if (event.defaultPrevented || !form.checkValidity()) return; // the site rejected it
+    var trap = form.querySelector('[name="_honey"]');
+    if (trap && trap.value) return;
+
+    event.preventDefault();
+    setBusy(form, true);
+    var copy = save(form);
+    formSubmitAnswers().then(function (up) {
+      if (up) { form.submit(); return; } // the normal path: FormSubmit emails it
+      return copy.then(function (saved) {
+        if (saved) {
+          var next = new URL(form.querySelector('[name="_next"]').value, location.href);
+          location.assign(next.pathname + next.search);
+          return;
+        }
+        setBusy(form, false);
+        form.dispatchEvent(new CustomEvent('request-failed'));
+      });
+    });
+  });
+
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
+    document.querySelectorAll('[data-sending-request]').forEach(function (form) { setBusy(form, false); });
   });
 })();
