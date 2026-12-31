@@ -141,7 +141,12 @@
   </div>
   <div class="ifx-contact-form-panel">
     <h2>Request your free estimate</h2><p>Name, phone, damage type, and contact consent are required. Vehicle details are optional. We will contact you to discuss the next step.</p>
-    <form id="estimate-form" class="ifx-form lead-form" method="post" data-redirect-url="/thank-you.html?form=contact&lang=en" data-website-request>
+    <form id="estimate-form" class="ifx-form lead-form" action="https://formsubmit.co/impactautofix@gmail.com" method="post" data-webhook-url="https://formsubmit.co/ajax/impactautofix@gmail.com" data-redirect-url="/thank-you.html?form=contact&lang=en">
+    <input type="hidden" name="_cc" value="miguelf@farahilaw.com,numusmike@gmail.com">
+    <input type="hidden" name="_subject" value="New Impact Fix estimate request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://impactfixcc.com/thank-you.html?form=contact&lang=en">
     <input type="hidden" name="_honey" value="">
     <input type="hidden" name="utm_source" id="utm_source">
     <input type="hidden" name="utm_medium" id="utm_medium">
@@ -163,7 +168,7 @@
     <label>Message<textarea name="message" rows="4" placeholder="Tell us what happened and what you need."></textarea></label>
     <label class="ifx-consent"><input type="checkbox" name="contact_consent" required> <span>I agree that Impact Fix may contact me about my request.</span></label>
     <p class="ifx-form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
-<button class="ifx-btn ifx-btn-primary ifx-btn-block" type="submit" disabled>Send Estimate Request</button>
+<button class="ifx-btn ifx-btn-primary ifx-btn-block" type="submit">Send Estimate Request</button>
   <p class="ifx-form-note">See how we use your details in our <a class="ifx-inline-link" href="/privacy/">privacy policy</a>.</p>
 </form>
   </div>
@@ -306,6 +311,6 @@
 }
 </script>
 <script src="../assets/site.js"></script>
-<script src="/assets/website-request.js" defer></script>
+<script src="/assets/request-backup.js" defer></script>
 </body>
 </html>

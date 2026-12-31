@@ -141,7 +141,12 @@
   </div>
   <div class="ifx-contact-form-panel">
     <h2>Solicita tu estimado gratis</h2><p>Nombre, teléfono, tipo de daño y permiso de contacto son obligatorios. Los datos del vehículo son opcionales. Te contactaremos para revisar el siguiente paso.</p>
-    <form id="estimate-form" class="ifx-form lead-form" method="post" data-redirect-url="/es/gracias.html?form=contact&lang=es" data-website-request>
+    <form id="estimate-form" class="ifx-form lead-form" action="https://formsubmit.co/impactautofix@gmail.com" method="post" data-webhook-url="https://formsubmit.co/ajax/impactautofix@gmail.com" data-redirect-url="/es/gracias.html?form=contact&lang=es">
+    <input type="hidden" name="_cc" value="miguelf@farahilaw.com,numusmike@gmail.com">
+    <input type="hidden" name="_subject" value="Nueva solicitud de estimado de Impact Fix">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://impactfixcc.com/es/gracias.html?form=contact&lang=es">
     <input type="hidden" name="_honey" value="">
     <input type="hidden" name="utm_source" id="es_utm_source">
     <input type="hidden" name="utm_medium" id="es_utm_medium">
@@ -163,7 +168,7 @@
     <label>Mensaje<textarea name="message" rows="4" placeholder="Cuéntanos qué pasó y qué necesitas."></textarea></label>
     <label class="ifx-consent"><input type="checkbox" name="contact_consent" required> <span>Acepto que Impact Fix me contacte sobre mi solicitud.</span></label>
     <p class="ifx-form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
-<button class="ifx-btn ifx-btn-primary ifx-btn-block" type="submit" disabled>Enviar Solicitud</button>
+<button class="ifx-btn ifx-btn-primary ifx-btn-block" type="submit">Enviar Solicitud</button>
   <p class="ifx-form-note">Consulta cómo usamos tus datos en nuestra <a class="ifx-inline-link" href="/es/privacidad/">política de privacidad</a>.</p>
 </form>
   </div>
@@ -306,6 +311,6 @@
 }
 </script>
 <script src="../../assets/site.js"></script>
-<script src="/assets/website-request.js" defer></script>
+<script src="/assets/request-backup.js" defer></script>
 </body>
 </html>
