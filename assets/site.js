@@ -64,8 +64,7 @@
     form.addEventListener('submit',async function(e){
       if(submitting){e.preventDefault();return;}
       if(!form.checkValidity()){e.preventDefault();form.reportValidity();return;}
-      var enhanced=typeof window.fetch==='function'&&typeof window.FormData==='function';
-      if(enhanced)e.preventDefault();
+      e.preventDefault();
       submitting=true;
       var button=form.querySelector('[type="submit"]');
       if(button){button.disabled=true;button.dataset.originalText=button.textContent;button.textContent=button.textContent.indexOf('Solicitar')>-1||button.textContent.indexOf('Enviar')>-1?'Enviando...':'Sending...';}
@@ -73,17 +72,11 @@
       var contextInput=form.querySelector('[name="form_context"]');
       var formContext=contextInput&&contextInput.value==='contact'?'contact':'estimate';
       track(formContext==='contact'?'contact_form_attempt':'estimate_form_attempt',{form_name:formContext==='contact'?'contact_request':'estimate_request',service_requested:service?service.value:'',transport_type:'beacon'});
-      if(!enhanced)return; // Native POST remains available without fetch support.
       var status=form.querySelector('.ifx-form-status');
       if(status){status.hidden=false;status.textContent=spanish?'Enviando tu solicitud…':'Sending your request…';}
       form.setAttribute('aria-busy','true');
       try{
-        // FormSubmit's AJAX endpoint emails the lead to the shop and answers {success:"true"}.
-        var endpoint=form.getAttribute('data-webhook-url')||form.action;
-        var response=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
-        if(!response.ok)throw new Error('submission_failed');
-        var result=await response.json();
-        if(result.success!==true&&result.success!=='true')throw new Error('submission_failed');
+        await window.sendWebsiteRequest(form);
         var next=form.getAttribute('data-redirect-url')||'';
         if(!/^\/(?:thank-you\.html|es\/gracias\.html)(?:\?|$)/.test(next))next=spanish?'/es/gracias.html':'/thank-you.html';
         window.location.assign(next);
